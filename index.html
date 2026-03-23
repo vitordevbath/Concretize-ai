@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Painel Laís Imobiliária</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="./renderer.js"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div>
+          <h1>Laís Imobiliária</h1>
+          <p>
+            Painel de operação do atendimento com a API oficial do WhatsApp Business Platform.
+            Aqui você configura a Cloud API, define a base de conhecimento e separa regras de
+            resposta automática e encaminhamento humano.
+          </p>
+        </div>
+        <div class="status-pill">
+          WhatsApp Oficial
+          <strong data-status-value data-status="desconectado">desconectado</strong>
+        </div>
+      </section>
+
+      <nav class="tabs">
+        <button type="button" class="is-active" data-tab-button="dashboard">Dashboard</button>
+        <button type="button" data-tab-button="cloud">Cloud API</button>
+        <button type="button" data-tab-button="knowledge">Base de Conhecimento</button>
+        <button type="button" data-tab-button="filters">Filtros</button>
+        <button type="button" data-tab-button="leads">Leads</button>
+      </nav>
+
+      <section class="panel" data-tab-panel="dashboard">
+        <div class="grid dashboard">
+          <article class="card">
+            <h2>Status da integração</h2>
+            <p class="muted">
+              A Cloud API oficial exige um webhook público verificável pela Meta. O app sobe um webhook
+              local e você publica esse endpoint usando túnel ou servidor seu.
+            </p>
+            <div class="key-values">
+              <div>
+                <span>Webhook local</span>
+                <strong data-local-webhook-url>http://localhost:3030/webhook</strong>
+              </div>
+              <div>
+                <span>Webhook público</span>
+                <strong data-public-webhook-url>não configurado</strong>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <h2>Fluxo de operação</h2>
+            <p>1. Configure token, phone number ID e verify token.</p>
+            <p>2. Exponha o webhook local com uma URL HTTPS pública.</p>
+            <p>3. Cadastre essa URL no app da Meta e faça a verificação.</p>
+            <p>4. Use os filtros para decidir o que a IA responde e quando escalar para humano.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel" data-tab-panel="cloud" hidden>
+        <article class="card">
+          <h2>Configuração da Cloud API</h2>
+          <div class="form-grid">
+            <label>
+              <span>Access Token</span>
+              <input data-cloud-access-token type="password" placeholder="Token da Cloud API" />
+            </label>
+            <label>
+              <span>Phone Number ID</span>
+              <input data-cloud-phone-number-id placeholder="ID do número do WhatsApp" />
+            </label>
+            <label>
+              <span>Verify Token</span>
+              <input data-cloud-verify-token placeholder="Token de verificação do webhook" />
+            </label>
+            <label>
+              <span>App Secret</span>
+              <input data-cloud-app-secret type="password" placeholder="Opcional, para validar assinatura" />
+            </label>
+            <label>
+              <span>Graph Version</span>
+              <input data-cloud-graph-version placeholder="v23.0" />
+            </label>
+            <label>
+              <span>Webhook Port</span>
+              <input data-cloud-webhook-port type="number" placeholder="3030" />
+            </label>
+            <label class="form-grid-span">
+              <span>Public Webhook Base URL</span>
+              <input data-cloud-public-webhook-base-url placeholder="https://seu-dominio-ou-tunel" />
+            </label>
+          </div>
+          <div class="actions">
+            <button type="button" class="primary" data-cloud-save>Salvar Cloud API</button>
+            <span class="notice" data-cloud-notice></span>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel" data-tab-panel="knowledge" hidden>
+        <article class="card">
+          <h2>Base de Conhecimento</h2>
+          <p class="muted">
+            Tudo que a IA souber sobre sua operação deve vir daqui. Se não estiver nesta base,
+            a IA deve admitir isso e evitar inventar informação.
+          </p>
+          <textarea
+            data-knowledge-base
+            placeholder="Exemplo: regiões atendidas, perfil dos imóveis, políticas internas, horário de atendimento, documentos exigidos, perfis de cliente..."
+          ></textarea>
+          <div class="actions">
+            <button type="button" class="primary" data-knowledge-save>Salvar base</button>
+            <span class="notice" data-knowledge-notice></span>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel" data-tab-panel="filters" hidden>
+        <div class="grid filters-grid">
+          <article class="card">
+            <h2>Filtros de Resposta</h2>
+            <p class="muted">
+              Se a resposta da IA contiver algum termo abaixo, o sistema bloqueia a resposta e envia uma mensagem segura.
+            </p>
+            <div class="inline-form">
+              <input data-filter-input placeholder="Exemplo: garantia, aprovação certa, promessa" />
+              <button type="button" data-filter-add>Adicionar</button>
+            </div>
+            <ul class="filter-list" data-filter-list></ul>
+          </article>
+
+          <article class="card">
+            <h2>Filtros de Encaminhamento Humano</h2>
+            <p class="muted">
+              Se a mensagem do cliente contiver um desses gatilhos, o atendimento sai da IA e vai para um humano.
+            </p>
+            <div class="inline-form">
+              <input data-handoff-filter-input placeholder="Exemplo: advogado, processo, reclamação, cancelamento" />
+              <button type="button" data-handoff-filter-add>Adicionar</button>
+            </div>
+            <ul class="filter-list" data-handoff-filter-list></ul>
+
+            <label class="stack-field">
+              <span>Mensagem enviada quando houver encaminhamento</span>
+              <textarea data-handoff-message placeholder="Vou encaminhar seu atendimento para um corretor humano, tudo bem?"></textarea>
+            </label>
+            <div class="actions">
+              <button type="button" class="primary" data-handoff-message-save>Salvar mensagem de handoff</button>
+              <span class="notice" data-handoff-notice></span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel" data-tab-panel="leads" hidden>
+        <div class="grid crm">
+          <article class="card">
+            <h2>Leads</h2>
+            <div class="lead-list" data-leads-list></div>
+          </article>
+          <article class="card">
+            <h2>Histórico da conversa</h2>
+            <p class="muted" data-empty-messages>Selecione um lead para ver as mensagens trocadas.</p>
+            <div class="message-list" data-messages-list></div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

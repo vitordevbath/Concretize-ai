@@ -1,0 +1,9 @@
+node_modules/
+.env
+.wwebjs_auth/
+.wwebjs_cache/
+release/
+dist/
+*.log
+Thumbs.db
+Desktop.ini

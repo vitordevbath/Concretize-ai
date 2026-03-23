@@ -1,0 +1,56 @@
+{
+  "name": "whatsapp-imobiliaria",
+  "version": "1.0.0",
+  "description": "Assistente visual de atendimento via WhatsApp para imobiliária",
+  "author": "Vitor",
+  "main": "src/main/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "electron .",
+    "build:dir": "electron-builder --dir",
+    "build:clean": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"Remove-Item -Recurse -Force -ErrorAction SilentlyContinue release\\\\win-unpacked,release\\\\*.7z,release\\\\*.exe\"",
+    "build:win": "npm run build:clean && electron-builder --win portable"
+  },
+  "dependencies": {
+    "@langchain/core": "^0.3.19",
+    "@langchain/google-genai": "^0.2.12",
+    "dotenv": "^16.4.5",
+    "langchain": "^0.3.6"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.vitor.lais-imobiliaria",
+    "productName": "Lais Imobiliaria",
+    "icon": "assets/app.ico",
+    "directories": {
+      "output": "release"
+    },
+    "asar": true,
+    "files": [
+      "src/**/*",
+      "config/**/*",
+      "llm/**/*",
+      "memory/**/*",
+      "prompts/**/*",
+      "services/**/*",
+      "utils/**/*",
+      "index.html",
+      "renderer.js",
+      "styles.css",
+      "package.json"
+    ],
+    "extraMetadata": {
+      "main": "src/main/index.js"
+    },
+    "win": {
+      "icon": "assets/app.ico",
+      "target": [
+        "portable"
+      ],
+      "artifactName": "lais-imobiliaria-${version}.${ext}"
+    }
+  }
+}
